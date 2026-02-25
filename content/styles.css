@@ -1,0 +1,399 @@
+/* Star Wishlist - Content Script Styles */
+
+/* Save Confirmation Popup */
+.uw-save-popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  z-index: 2147483647;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+  animation: uw-popIn 0.3s ease forwards;
+}
+
+@keyframes uw-popIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes uw-popOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+/* Progress bar */
+.uw-save-popup-progress {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ec4899, #f472b6);
+  border-radius: 0 0 16px 16px;
+  animation: uw-progressGrow 5s linear forwards;
+}
+
+@keyframes uw-progressGrow {
+  from {
+    width: 100%;
+  }
+
+  to {
+    width: 0%;
+  }
+}
+
+/* Popup Header */
+.uw-save-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.uw-save-popup-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uw-save-popup-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uw-save-popup-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+.uw-save-popup-title span {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f472b6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.uw-save-popup-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(75, 85, 99, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  transition: all 0.2s;
+}
+
+.uw-save-popup-close:hover {
+  background: rgba(75, 85, 99, 0.8);
+  color: #f3f4f6;
+}
+
+/* Product Preview */
+.uw-save-popup-product {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.uw-save-popup-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #111827;
+  flex-shrink: 0;
+}
+
+.uw-save-popup-image.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+.uw-save-popup-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.uw-save-popup-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.uw-save-popup-store {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.uw-save-popup-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Notes Section */
+.uw-save-popup-notes {
+  padding: 16px 20px;
+}
+
+.uw-save-popup-notes textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(75, 85, 99, 0.5);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #f3f4f6;
+  background: rgba(17, 24, 39, 0.8);
+  resize: none;
+  height: 60px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.uw-save-popup-notes textarea::placeholder {
+  color: #6b7280;
+}
+
+.uw-save-popup-notes textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+/* Action Button */
+.uw-save-popup-action {
+  padding: 0 20px 20px;
+}
+
+.uw-save-popup-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.uw-save-popup-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.uw-save-popup-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Toast Notification (for removal) */
+.uw-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-height: 60px;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: #e5e7eb;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 2147483647;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: uw-slideIn 0.3s ease forwards;
+}
+
+.uw-toast.uw-success {
+  border-left: 4px solid #10b981;
+}
+
+.uw-toast.uw-error {
+  border-left: 4px solid #ef4444;
+}
+
+.uw-toast.uw-info {
+  border-left: 4px solid #6366f1;
+}
+
+@keyframes uw-slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uw-slideOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes uw-fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Edit Modal (fallback) */
+.uw-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: uw-fadeIn 0.2s ease forwards;
+}
+
+.uw-modal {
+  background: #1f2937;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.uw-modal h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: white;
+  font-weight: 600;
+}
+
+.uw-modal-field {
+  margin-bottom: 16px;
+}
+
+.uw-modal-field label {
+  display: block;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.uw-modal-field input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #374151;
+  border-radius: 8px;
+  background: #111827;
+  color: white;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.uw-modal-field input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.uw-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.uw-modal-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.uw-modal-btn.uw-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.uw-modal-btn.uw-primary:hover {
+  opacity: 0.9;
+}
+
+.uw-modal-btn.uw-secondary {
+  background: #374151;
+  color: #9ca3af;
+}
+
+.uw-modal-btn.uw-secondary:hover {
+  background: #4b5563;
+}
+
+.uw-modal-preview {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #111827;
+}
+
+.uw-modal-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

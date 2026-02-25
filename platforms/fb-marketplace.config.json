@@ -1,0 +1,59 @@
+{
+    "id": "facebook",
+    "name": "FB Marketplace",
+    "matches": [
+        "*://www.facebook.com/marketplace/*"
+    ],
+    "selectors": {
+        "title": [
+            "h1 span",
+            "[data-testid=\"marketplace_pdp_title\"]",
+            "[data-testid=\"marketplace-pdp-title\"]",
+            "div[role=\"main\"] h1"
+        ],
+        "price": [
+            "div[role=\"main\"] span[dir=\"auto\"]",
+            "div[role=\"main\"] span",
+            "[data-testid=\"marketplace_pdp_price\"]",
+            "[data-testid=\"marketplace-pdp-price\"]"
+        ],
+        "image": [
+            "img[alt*=\"product photo\"]",
+            "img[alt*=\"Product photo\"]",
+            "img[alt*=\"listing photo\"]",
+            "img[alt*=\"item photo\"]",
+            "div[aria-label*=\"photo\"] img[src*=\"scontent\"]",
+            "div[role=\"main\"] img[style*=\"object-fit\"][src*=\"scontent\"]",
+            "img[src*=\"scontent\"][width=\"600\"]",
+            "img[src*=\"scontent\"][height=\"600\"]"
+        ],
+        "backgroundImage": [
+            "div[role=\"main\"] div[style*=\"background-image\"][style*=\"scontent\"]"
+        ]
+    },
+    "priceRegex": "(?:Rp|IDR)\\s*[\\d.,]+",
+    "scanPageForPrice": true,
+    "imageExcludes": [
+        "emoji",
+        "static",
+        "profile",
+        "avatar",
+        "36x36",
+        "40x40",
+        "48x48",
+        "56x56",
+        "60x60",
+        "64x64",
+        "72x72",
+        "80x80",
+        "100x100",
+        "s40x40",
+        "s60x60",
+        "p40x40",
+        "p60x60"
+    ],
+    "backgroundImagePattern": "scontent",
+    "fallbacks": [
+        "openGraph"
+    ]
+}

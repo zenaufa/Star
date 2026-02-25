@@ -1,0 +1,37 @@
+{
+    "id": "shopee",
+    "name": "Shopee",
+    "matches": [
+        "*://shopee.co.id/*",
+        "*://shopee.com/*"
+    ],
+    "selectors": {
+        "title": [
+            ".product-briefing h1",
+            "[data-sqe=\"name\"]",
+            "._2rQP1z",
+            "div[class*=\"Title\"] span"
+        ],
+        "price": [
+            ".product-briefing [class*=\"price\"]",
+            "[data-sqe=\"price\"]",
+            ".pmmxKx",
+            "div[class*=\"Price\"] span",
+            ".flex.items-center [class*=\"price\"]",
+            "div[class*=\"product-price\"]"
+        ],
+        "image": [
+            ".product-briefing img[class*=\"lv1y\"]",
+            "[data-sqe=\"itemImage\"] img",
+            ".product-image img",
+            "img[class*=\"_0DRSm\"]"
+        ]
+    },
+    "priceRegex": "Rp[\\d.,]+(?:\\s*-\\s*Rp[\\d.,]+)?",
+    "pricePrefix": "Rp",
+    "scanPageForPrice": true,
+    "fallbacks": [
+        "jsonLd",
+        "openGraph"
+    ]
+}

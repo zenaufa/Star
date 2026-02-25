@@ -1,0 +1,29 @@
+{
+    "id": "tokopedia",
+    "name": "Tokopedia",
+    "matches": [
+        "*://www.tokopedia.com/*"
+    ],
+    "selectors": {
+        "title": [
+            "[data-testid=\"pdpProductName\"]",
+            "h1[data-unify=\"Typography\"]",
+            ".css-1os9jjn"
+        ],
+        "price": [
+            "[data-testid=\"pdpProductPrice\"]",
+            "div[data-testid=\"lblPDPDetailProductPrice\"]",
+            ".price"
+        ],
+        "image": [
+            "[data-testid=\"PDPMainImage\"] img",
+            ".css-1c345mg img",
+            "img[data-testid=\"PDPImageThumbnail\"]"
+        ]
+    },
+    "priceRegex": "Rp[\\d.,]+",
+    "fallbacks": [
+        "jsonLd",
+        "openGraph"
+    ]
+}
